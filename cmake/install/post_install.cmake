@@ -46,6 +46,18 @@ IF(CMAKE_INSTALL_PREFIX)
       ${_all_installed_files}
     )
       STRING(TOLOWER "${_file}" _file_lower)
+      #
+      # macOS bundle code-signature metadata (paths containing
+      # "_CodeSignature/CodeResources") is not GPL content and must be
+      # exempt from this GPL-component check. Without this guard, the
+      # "design" entry in QT_GPL_COMPONENTS false-positive matches the
+      # substring "design" inside "_codesignature", aborting the install
+      # whenever any framework binary has been (re-)signed by post-install
+      # steps (see src/build/remove_absolute_rpath.py).
+      #
+      IF("${_file_lower}" MATCHES "_codesignature")
+        CONTINUE()
+      ENDIF()
       IF("${_file_lower}" MATCHES "${QT_GPL_COMPONENT}")
         MESSAGE(FATAL_ERROR "Was not expecting the installation of the followin file: '${_file}'")
       ENDIF()

@@ -28,6 +28,7 @@ compile_commands.json
 cmake-*/*
 /*build*/
 _install/*
+/*runtime/*
 .venv/*
 
 # while it can be useful, we are not planning of using it for now
